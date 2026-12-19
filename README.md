@@ -1,59 +1,39 @@
-# LogisticsTrackingFrontend
+# Logistics Tracking System
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.2.
+## About the Project
 
-## Development server
+The Logistics Tracking System is a web application developed to make logistics and delivery management easier. It brings different logistics activities together in one place, making it easier to manage shipments, drivers, customers and delivery operations.
 
-To start a local development server, run:
+The main aim of this project is to provide a simple and organized platform where users can manage logistics information and keep track of delivery-related activities.
 
-```bash
-ng serve
-```
+## Technologies Used
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+**Frontend**
+- Angular
+- TypeScript
+- HTML
+- CSS
 
-## Code scaffolding
+**Backend**
+- Java
+- Spring Boot
+- REST API
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Main Features
 
-```bash
-ng generate component component-name
-```
+- **Dashboard:** Displays an overview of the logistics operations.
+- **Shipments:** Helps manage shipment details and delivery information.
+- **Drivers:** Maintains driver details and availability.
+- **Customers:** Stores and manages customer information.
+- **Hubs:** Manages logistics hubs and their details.
+- **Tracking Events:** Keeps track of shipment activities and status updates.
+- **Alerts:** Displays important notifications.
+- **Analytics:** Provides information about logistics performance.
+- **Support:** Provides a section for support-related information.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Project Structure
 
-```bash
-ng generate --help
-```
+The project is divided into two main parts:
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- `frontend` – Contains the Angular application.
+- `backend` – Contains the Spring Boot application.
