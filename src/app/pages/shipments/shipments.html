@@ -1,0 +1,228 @@
+
+<div class="page-container">
+
+  <header class="page-header">
+    <div>
+      <span class="eyebrow">LOGISTICS MANAGEMENT</span>
+      <h1>Shipments</h1>
+      <p>Manage, monitor and track all your shipments in one place.</p>
+    </div>
+    <button class="primary-btn" (click)="openAddForm()">＋ Add Shipment</button>
+  </header>
+
+  <section class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon green">📦</div>
+      <span>Total Shipments</span>
+      <h2>{{ shipments.length }}</h2>
+      <small>All registered shipments</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon blue">🚚</div>
+      <span>In Transit</span>
+      <h2>{{ inTransitCount }}</h2>
+      <small>Currently moving</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon orange">◷</div>
+      <span>Pending</span>
+      <h2>{{ pendingCount }}</h2>
+      <small>Awaiting dispatch</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon purple">✓</div>
+      <span>Delivered</span>
+      <h2>{{ deliveredCount }}</h2>
+      <small>Successfully delivered</small>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="section-heading">
+      <div>
+        <h2>Shipment Directory</h2>
+        <p>Search and manage shipment records.</p>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="search-box">
+        <span>⌕</span>
+        <input
+          type="text"
+          placeholder="Search tracking number, customer or destination"
+          [(ngModel)]="searchText">
+      </div>
+
+      <select [(ngModel)]="selectedStatus">
+        <option value="">All Statuses</option>
+        <option value="CREATED">Created</option>
+        <option value="PICKED_UP">Picked Up</option>
+        <option value="IN_TRANSIT">In Transit</option>
+        <option value="OUT_FOR_DELIVERY">Out for Delivery</option>
+        <option value="DELIVERED">Delivered</option>
+      </select>
+    </div>
+
+    <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
+
+    <div class="table-card">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>SHIPMENT ID</th>
+              <th>TRACKING NUMBER</th>
+              <th>CUSTOMER</th>
+              <th>ORIGIN HUB</th>
+              <th>DESTINATION</th>
+              <th>DRIVER</th>
+              <th>STATUS</th>
+              <th>EXPECTED DELIVERY</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let shipment of filteredShipments">
+              <td>{{ shipment.shipmentId }}</td>
+              <td>{{ shipment.trackingNumber }}</td>
+              <td>{{ shipment.customer?.name }}</td>
+              <td>{{ shipment.originHub?.hubName }}</td>
+              <td>
+                {{ shipment.destinationAddress }},
+                {{ shipment.destinationCity }}
+              </td>
+              <td>{{ shipment.driver?.fullName || 'Not assigned' }}</td>
+              <td>{{ shipment.shipmentStatus }}</td>
+              <td>{{ shipment.expectedDeliveryDate }}</td>
+              <td>
+                <button class="filter-btn" (click)="openEditForm(shipment)">Edit</button>
+                <button class="filter-btn" (click)="deleteShipment(shipment.shipmentId)">Delete</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="empty-state" *ngIf="filteredShipments.length === 0">
+        <div class="empty-icon">📦</div>
+        <h3>No shipments found</h3>
+        <p>Shipment records will appear here when added.</p>
+        <button class="secondary-btn" (click)="openAddForm()">＋ Add Shipment</button>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <h2>Assign Drivers</h2>
+      <p>Choose a driver for an existing shipment.</p>
+    </div>
+
+    <div class="table-card">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>TRACKING NUMBER</th>
+              <th>CURRENT DRIVER</th>
+              <th>SELECT DRIVER</th>
+              <th>ACTION</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let shipment of shipments">
+              <td>{{ shipment.trackingNumber }}</td>
+              <td>{{ shipment.driver?.fullName || 'Not assigned' }}</td>
+              <td>
+                <select
+                  [name]="'driver-' + shipment.shipmentId"
+                  [(ngModel)]="selectedDrivers[shipment.shipmentId]">
+                  <option [ngValue]="null">Select Driver</option>
+                  <option *ngFor="let driver of drivers"
+                          [ngValue]="driver.driverId">
+                    {{ driver.fullName }}
+                  </option>
+                </select>
+              </td>
+              <td>
+                <button
+                  class="filter-btn"
+                  (click)="assignDriver(shipment.shipmentId)">
+                  Assign
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <div class="panel add-session-panel" *ngIf="showForm">
+
+    <h2>{{ editingShipmentId ? 'Edit Shipment' : 'Add Shipment' }}</h2>
+
+    <form (ngSubmit)="saveShipment()">
+
+      <label>Tracking Number</label>
+      <input name="trackingNumber"
+             [(ngModel)]="shipmentForm.trackingNumber" required>
+
+      <label>Customer</label>
+      <select name="customerId"
+              [(ngModel)]="shipmentForm.customerId" required>
+        <option [ngValue]="null">Select Customer</option>
+        <option *ngFor="let customer of customers"
+                [ngValue]="customer.customerId">
+          {{ customer.name }}
+        </option>
+      </select>
+
+      <label>Origin Hub</label>
+      <select name="originHubId"
+              [(ngModel)]="shipmentForm.originHubId" required>
+        <option [ngValue]="null">Select Origin Hub</option>
+        <option *ngFor="let hub of hubs"
+                [ngValue]="hub.hubId">
+          {{ hub.hubName }} - {{ hub.city }}
+        </option>
+      </select>
+
+      <label>Destination Address</label>
+      <input name="destinationAddress"
+             [(ngModel)]="shipmentForm.destinationAddress" required>
+
+      <label>Destination City</label>
+      <input name="destinationCity"
+             [(ngModel)]="shipmentForm.destinationCity" required>
+
+      <label>Created Date</label>
+      <input type="date" name="createdDate"
+             [(ngModel)]="shipmentForm.createdDate" required>
+
+      <label>Expected Delivery Date</label>
+      <input type="date" name="expectedDeliveryDate"
+             [(ngModel)]="shipmentForm.expectedDeliveryDate" required>
+
+      <label>Weight</label>
+      <input type="number" name="weight"
+             [(ngModel)]="shipmentForm.weight"
+             min="0.01" step="0.01" required>
+
+      <div class="form-actions">
+        <button type="submit" class="primary-btn">Save Shipment</button>
+        <button type="button" class="filter-btn" (click)="closeForm()">Cancel</button>
+      </div>
+
+    </form>
+  </div>
+
+  <footer>LogiTrack · Shipment Management</footer>
+
+</div>

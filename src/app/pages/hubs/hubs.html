@@ -1,0 +1,147 @@
+
+<div class="page-container">
+
+  <header class="page-header">
+    <div>
+      <span class="eyebrow">NETWORK MANAGEMENT</span>
+      <h1>Logistics Hubs</h1>
+      <p>Manage distribution centres and logistics locations.</p>
+    </div>
+    <button class="primary-btn" (click)="openAddForm()">＋ Add Hub</button>
+  </header>
+
+  <section class="stats-grid">
+    <div class="stat-card">
+      <div class="icon green">🏢</div>
+      <span>Total Hubs</span>
+      <h2>{{ hubs.length }}</h2>
+      <small>Registered locations</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="icon blue">📍</div>
+      <span>Cities Covered</span>
+      <h2>{{ citiesCovered }}</h2>
+      <small>Different hub locations</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="icon orange">☎</div>
+      <span>Contact Records</span>
+      <h2>{{ hubsWithContact }}</h2>
+      <small>Hubs with contact numbers</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="icon purple">📦</div>
+      <span>Hub Records</span>
+      <h2>{{ hubs.length }}</h2>
+      <small>Available in the system</small>
+    </div>
+  </section>
+
+  <section class="location-section">
+    <div class="section-title">
+      <h2>Hub Network</h2>
+      <p>Overview of your logistics locations.</p>
+    </div>
+
+    <div class="location-panel">
+      <div class="location-art">📍</div>
+      <div>
+        <h3>Your logistics network</h3>
+        <p>{{ hubs.length }} registered hubs across {{ citiesCovered }} cities.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <h2>Hub Directory</h2>
+      <p>View and manage logistics hub information.</p>
+    </div>
+
+    <div class="toolbar">
+      <input
+        placeholder="Search hub name or location..."
+        [(ngModel)]="searchText">
+    </div>
+
+    <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
+
+    <div class="table-card">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>HUB ID</th>
+              <th>HUB CODE</th>
+              <th>HUB NAME</th>
+              <th>CITY</th>
+              <th>ADDRESS</th>
+              <th>CONTACT NUMBER</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let hub of filteredHubs">
+              <td>{{ hub.hubId }}</td>
+              <td>{{ hub.hubCode }}</td>
+              <td>{{ hub.hubName }}</td>
+              <td>{{ hub.city }}</td>
+              <td>{{ hub.address }}</td>
+              <td>{{ hub.contactNumber }}</td>
+              <td>
+                <button class="filter-btn" (click)="openEditForm(hub)">Edit</button>
+                <button class="filter-btn" (click)="deleteHub(hub.hubId)">Delete</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="empty-state" *ngIf="filteredHubs.length === 0">
+        <div class="empty-icon">📍</div>
+        <h3>No hubs registered</h3>
+        <p>Hub details will appear here when added.</p>
+        <button class="secondary-btn" (click)="openAddForm()">＋ Add Hub</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="panel add-session-panel" *ngIf="showForm">
+    <h2>{{ editingHubId ? 'Edit Hub' : 'Add Hub' }}</h2>
+
+    <form (ngSubmit)="saveHub()">
+
+      <label>Hub Code</label>
+      <input name="hubCode"
+             [(ngModel)]="hubForm.hubCode" required>
+
+      <label>Hub Name</label>
+      <input name="hubName"
+             [(ngModel)]="hubForm.hubName" required>
+
+      <label>City</label>
+      <input name="city"
+             [(ngModel)]="hubForm.city" required>
+
+      <label>Address</label>
+      <input name="address"
+             [(ngModel)]="hubForm.address" required>
+
+      <label>Contact Number</label>
+      <input name="contactNumber"
+             [(ngModel)]="hubForm.contactNumber" required>
+
+      <div class="form-actions">
+        <button type="submit" class="primary-btn">Save Hub</button>
+        <button type="button" class="filter-btn" (click)="closeForm()">Cancel</button>
+      </div>
+
+    </form>
+  </div>
+
+  <footer>LogiTrack · Hub Management</footer>
+</div>

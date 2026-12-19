@@ -1,0 +1,213 @@
+
+<div class="page-container">
+
+  <header class="page-header">
+    <div>
+      <span class="eyebrow">REAL-TIME MONITORING</span>
+      <h1>Tracking Events</h1>
+      <p>Monitor shipment movements and delivery progress.</p>
+    </div>
+    <button class="primary-btn" (click)="loadEvents()">↻ Refresh</button>
+    <button class="primary-btn" (click)="openAddForm()">＋ Add Event</button>
+  </header>
+
+  <section class="stats-grid">
+    <div class="stat-card">
+      <div class="icon green">📍</div>
+      <span>Total Events</span>
+      <h2>{{ events.length }}</h2>
+      <small>Recorded tracking events</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="icon blue">🚚</div>
+      <span>In Transit</span>
+      <h2>{{ inTransitCount }}</h2>
+      <small>In-transit event records</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="icon orange">📦</div>
+      <span>Picked Up</span>
+      <h2>{{ pickedUpCount }}</h2>
+      <small>Pickup event records</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="icon purple">✓</div>
+      <span>Delivered</span>
+      <h2>{{ deliveredCount }}</h2>
+      <small>Completed delivery events</small>
+    </div>
+  </section>
+
+  <section class="timeline-section">
+    <div class="section-title">
+      <h2>Tracking Journey</h2>
+      <p>Understand the different stages of shipment movement.</p>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-icon">📦</div>
+        <div>
+          <h3>Shipment Created</h3>
+          <p>Shipment information is registered.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-icon">🚚</div>
+        <div>
+          <h3>Picked Up</h3>
+          <p>Shipment is collected for transportation.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-icon">📍</div>
+        <div>
+          <h3>In Transit</h3>
+          <p>Shipment moves between logistics locations.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-icon">🏢</div>
+        <div>
+          <h3>Out for Delivery</h3>
+          <p>Shipment is on its way to the destination.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-icon">✓</div>
+        <div>
+          <h3>Delivered</h3>
+          <p>Shipment reaches its destination.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <h2>Tracking Activity</h2>
+      <p>View recorded shipment tracking events.</p>
+    </div>
+
+    <div class="toolbar">
+      <input
+        placeholder="Search shipment or tracking ID..."
+        [(ngModel)]="searchText">
+
+      <select [(ngModel)]="selectedStatus">
+        <option value="">All Event Types</option>
+        <option value="PICKED_UP">Picked Up</option>
+        <option value="IN_TRANSIT">In Transit</option>
+        <option value="OUT_FOR_DELIVERY">Out for Delivery</option>
+        <option value="DELIVERED">Delivered</option>
+      </select>
+    </div>
+
+    <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
+
+    <div class="table-card">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>EVENT ID</th>
+              <th>TRACKING NUMBER</th>
+              <th>EVENT TYPE</th>
+              <th>LOCATION</th>
+              <th>DATE & TIME</th>
+              <th>DESCRIPTION</th>
+              <th>UPDATED BY</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let event of filteredEvents">
+              <td>{{ event.eventId }}</td>
+              <td>{{ event.shipment?.trackingNumber || event.shipment?.shipmentId }}</td>
+              <td>{{ event.eventStatus }}</td>
+              <td>{{ event.hub?.hubName || 'Not specified' }}</td>
+              <td>{{ event.eventDateTime | date:'medium' }}</td>
+              <td>{{ event.remarks }}</td>
+              <td>{{ event.updatedBy }}</td>
+              <td>
+                <button class="filter-btn" (click)="deleteEvent(event.eventId)">Delete</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="empty-state" *ngIf="filteredEvents.length === 0">
+        <div class="empty-icon">🛣️</div>
+        <h3>No tracking activity yet</h3>
+        <p>Tracking events will appear here when added.</p>
+        <button class="secondary-btn" (click)="openAddForm()">＋ Add Event</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="panel add-session-panel" *ngIf="showForm">
+
+    <h2>Record Tracking Event</h2>
+
+    <form (ngSubmit)="saveEvent()">
+
+      <label>Shipment</label>
+      <select name="shipmentId"
+              [(ngModel)]="eventForm.shipmentId" required>
+        <option [ngValue]="null">Select Shipment</option>
+        <option *ngFor="let shipment of shipments"
+                [ngValue]="shipment.shipmentId">
+          {{ shipment.trackingNumber }}
+        </option>
+      </select>
+
+      <label>Event Status</label>
+      <select name="eventStatus"
+              [(ngModel)]="eventForm.eventStatus" required>
+        <option value="PICKED_UP">Picked Up</option>
+        <option value="IN_TRANSIT">In Transit</option>
+        <option value="OUT_FOR_DELIVERY">Out for Delivery</option>
+        <option value="DELIVERED">Delivered</option>
+      </select>
+
+      <label>Hub (Optional)</label>
+      <select name="hubId" [(ngModel)]="eventForm.hubId">
+        <option [ngValue]="null">No Hub Specified</option>
+        <option *ngFor="let hub of hubs"
+                [ngValue]="hub.hubId">
+          {{ hub.hubName }} - {{ hub.city }}
+        </option>
+      </select>
+
+      <label>Event Date and Time</label>
+      <input type="datetime-local"
+             name="eventDateTime"
+             [(ngModel)]="eventForm.eventDateTime" required>
+
+      <label>Remarks</label>
+      <input name="remarks"
+             [(ngModel)]="eventForm.remarks" required>
+
+      <label>Updated By</label>
+      <input name="updatedBy"
+             [(ngModel)]="eventForm.updatedBy" required>
+
+      <div class="form-actions">
+        <button type="submit" class="primary-btn">Save Event</button>
+        <button type="button" class="filter-btn" (click)="closeForm()">Cancel</button>
+      </div>
+
+    </form>
+  </div>
+
+  <footer>LogiTrack · Tracking and Monitoring</footer>
+</div>

@@ -1,0 +1,142 @@
+
+<div class="page-container">
+
+  <header class="page-header">
+    <div>
+      <span class="eyebrow">WORKFORCE MANAGEMENT</span>
+      <h1>Drivers</h1>
+      <p>Manage your drivers, availability and delivery assignments.</p>
+    </div>
+    <button class="primary-btn" (click)="openAddForm()">＋ Add Driver</button>
+  </header>
+
+  <section class="stats-grid">
+    <div class="stat-card">
+      <div class="icon green">👥</div>
+      <span>Total Drivers</span>
+      <h2>{{ drivers.length }}</h2>
+      <small>Registered drivers</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="icon blue">✓</div>
+      <span>Licence Records</span>
+      <h2>{{ driversWithLicence }}</h2>
+      <small>Drivers with licence details</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="icon orange">☎</div>
+      <span>Contact Records</span>
+      <h2>{{ driversWithPhone }}</h2>
+      <small>Drivers with phone numbers</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="icon purple">🚚</div>
+      <span>Driver Records</span>
+      <h2>{{ drivers.length }}</h2>
+      <small>Available in the system</small>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <h2>Driver Directory</h2>
+      <p>Manage registered driver information.</p>
+    </div>
+
+    <div class="toolbar">
+      <input
+        type="text"
+        placeholder="Search driver name or ID..."
+        [(ngModel)]="searchText">
+
+      <select [(ngModel)]="selectedStatus">
+        <option value="">All Availability</option>
+        <option *ngFor="let driver of drivers"
+                [value]="driver.availabilityStatus">
+          {{ driver.availabilityStatus }}
+        </option>
+      </select>
+    </div>
+
+    <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
+
+    <div class="table-card">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>DRIVER ID</th>
+              <th>DRIVER CODE</th>
+              <th>DRIVER NAME</th>
+              <th>CONTACT</th>
+              <th>LICENCE NUMBER</th>
+              <th>STATUS</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let driver of filteredDrivers">
+              <td>{{ driver.driverId }}</td>
+              <td>{{ driver.driverCode }}</td>
+              <td>{{ driver.fullName }}</td>
+              <td>{{ driver.phone }}</td>
+              <td>{{ driver.licenceNumber }}</td>
+              <td>{{ driver.availabilityStatus }}</td>
+              <td>
+                <button class="filter-btn" (click)="openEditForm(driver)">Edit</button>
+                <button class="filter-btn" (click)="deleteDriver(driver.driverId)">Delete</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="empty-state" *ngIf="filteredDrivers.length === 0">
+        <div class="empty-icon">🚚</div>
+        <h3>No drivers registered</h3>
+        <p>Driver records will appear here when added.</p>
+        <button class="secondary-btn" (click)="openAddForm()">＋ Add Driver</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="panel add-session-panel" *ngIf="showForm">
+    <h2>{{ editingDriverId ? 'Edit Driver' : 'Add Driver' }}</h2>
+
+    <form (ngSubmit)="saveDriver()">
+
+      <label>Driver Code</label>
+      <input name="driverCode"
+             [(ngModel)]="driverForm.driverCode" required>
+
+      <label>Full Name</label>
+      <input name="fullName"
+             [(ngModel)]="driverForm.fullName" required>
+
+      <label>Phone</label>
+      <input name="phone"
+             [(ngModel)]="driverForm.phone" required>
+
+      <label>Licence Number</label>
+      <input name="licenceNumber"
+             [(ngModel)]="driverForm.licenceNumber" required>
+
+      <label>Availability Status</label>
+      <input name="availabilityStatus"
+             [(ngModel)]="driverForm.availabilityStatus"
+             placeholder="Enter the driver's status" required>
+
+      <div class="form-actions">
+        <button type="submit" class="primary-btn">Save Driver</button>
+        <button type="button" class="filter-btn" (click)="closeForm()">Cancel</button>
+      </div>
+
+    </form>
+  </div>
+
+  <footer>LogiTrack · Driver Management</footer>
+</div>

@@ -1,0 +1,174 @@
+<div class="dashboard-page">
+
+  <!-- Welcome Section -->
+  <section class="welcome-section">
+    <div>
+      <span class="welcome-tag">LOGISTICS MANAGEMENT</span>
+      <h1>Welcome to LogiTrack</h1>
+      <p>
+        Your logistics operations, all in one place.
+        Track, manage and monitor your deliveries efficiently.
+      </p>
+    </div>
+
+    <div class="welcome-date">
+      <span>WORKSPACE</span>
+      <strong>Operations Dashboard</strong>
+    </div>
+  </section>
+
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+
+    <div class="hero-content">
+
+      <span class="hero-label">SMART LOGISTICS SOLUTIONS</span>
+
+      <h2>
+        Moving Forward.<br>
+        Delivering Excellence.
+      </h2>
+
+      <p>
+        Simplify your logistics operations with a unified
+        platform for shipment management, tracking and delivery monitoring.
+      </p>
+
+      <a routerLink="/shipments" class="hero-button">
+        Explore Shipments <span>→</span>
+      </a>
+
+    </div>
+
+    <div class="hero-overlay"></div>
+
+  </section>
+
+
+  <!-- Overview -->
+  <section class="overview-section">
+
+    <div class="section-heading">
+      <div>
+        <span class="section-label">AT A GLANCE</span>
+        <h2>Operations Overview</h2>
+        <p>Your logistics workspace summary</p>
+      </div>
+    </div>
+
+    <div class="overview-grid">
+
+      <a
+        class="overview-card"
+        *ngFor="let card of overviewCards"
+        [routerLink]="card.route"
+      >
+
+        <div class="card-top">
+          <div class="card-icon" [ngClass]="card.color">
+            {{ card.icon }}
+          </div>
+
+          <span class="card-arrow">↗</span>
+        </div>
+
+        <h3>{{ card.value }}</h3>
+        <p>{{ card.title }}</p>
+
+        <span class="card-note">{{ card.note }}</span>
+
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- Quick Navigation -->
+  <section class="quick-section">
+
+    <div class="section-heading">
+      <div>
+        <span class="section-label">WORKSPACE</span>
+        <h2>Quick Access</h2>
+        <p>Navigate through your logistics operations</p>
+      </div>
+    </div>
+
+    <div class="quick-grid">
+
+      <a
+        class="quick-card"
+        *ngFor="let item of quickLinks"
+        [routerLink]="item.route"
+      >
+
+        <div class="quick-icon">
+          {{ item.icon }}
+        </div>
+
+        <div class="quick-info">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+        </div>
+
+        <span class="quick-arrow">→</span>
+
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- Bottom Section -->
+  <section class="bottom-grid">
+
+    <div class="bottom-card">
+
+      <div class="bottom-icon">📍</div>
+
+      <div>
+        <h3>Shipment Tracking</h3>
+        <p>
+          Keep track of shipment movements and
+          monitor tracking events in one place.
+        </p>
+
+        <a routerLink="/tracking-events">
+          View Tracking Events →
+        </a>
+      </div>
+
+    </div>
+
+
+    <div class="bottom-card">
+
+      <div class="bottom-icon">📊</div>
+
+      <div>
+        <h3>Business Insights</h3>
+        <p>
+          Explore logistics analytics and
+          understand your operational performance.
+        </p>
+
+        <a routerLink="/analytics">
+          Explore Analytics →
+        </a>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- Footer -->
+  <footer class="dashboard-footer">
+    <span>LOGITRACK</span>
+    <p>Logistics Management System</p>
+  </footer>
+
+</div>

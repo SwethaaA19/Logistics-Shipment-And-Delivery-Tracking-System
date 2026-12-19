@@ -1,0 +1,433 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.dashboard-page {
+  padding: 30px;
+  background: #fcfcf7;
+  min-height: 100%;
+  color: #252b2b;
+  box-sizing: border-box;
+}
+
+/* Welcome Section */
+
+.welcome-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 28px;
+  gap: 20px;
+}
+
+.welcome-tag,
+.section-label {
+  color: #6baba0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.welcome-section h1 {
+  color: #164e50;
+  font-size: 30px;
+  margin: 8px 0;
+  font-weight: 700;
+}
+
+.welcome-section p {
+  color: #777d7a;
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.welcome-date {
+  background: #eff5ef;
+  padding: 15px 22px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.welcome-date span {
+  font-size: 10px;
+  color: #777d7a;
+  letter-spacing: 1px;
+}
+
+.welcome-date strong {
+  font-size: 13px;
+  color: #164e50;
+}
+
+
+/* Hero Section */
+
+.hero-section {
+  position: relative;
+  min-height: 300px;
+  border-radius: 18px;
+  overflow: hidden;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(15, 45, 43, 0.95) 0%,
+      rgba(15, 45, 43, 0.78) 45%,
+      rgba(15, 45, 43, 0.1) 100%
+    ),
+    url('/images/logistics-hero.jpg');
+
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 40px 50px;
+  max-width: 550px;
+}
+
+.hero-label {
+  color: #b5d2b9;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.hero-content h2 {
+  color: white;
+  font-size: 36px;
+  line-height: 1.25;
+  margin: 15px 0;
+  font-weight: 700;
+}
+
+.hero-content p {
+  color: #e0eae5;
+  font-size: 14px;
+  line-height: 1.8;
+  max-width: 430px;
+  margin-bottom: 25px;
+}
+
+.hero-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  background: #b5d2b9;
+  color: #164e50;
+  text-decoration: none;
+  padding: 13px 20px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.hero-button:hover {
+  background: white;
+  transform: translateY(-2px);
+}
+
+
+/* Section Headings */
+
+.section-heading {
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  color: #164e50;
+  font-size: 22px;
+  margin: 7px 0;
+}
+
+.section-heading p {
+  color: #858b87;
+  font-size: 13px;
+  margin: 0;
+}
+
+
+/* Overview Cards */
+
+.overview-section {
+  margin-bottom: 38px;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.overview-card {
+  background: white;
+  padding: 22px;
+  border: 1px solid #e8ede5;
+  border-radius: 13px;
+  text-decoration: none;
+  color: inherit;
+  transition: 0.25s;
+}
+
+.overview-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(22, 78, 80, 0.08);
+  border-color: #b5d2b9;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  font-size: 20px;
+}
+
+.green {
+  background: #eff5ef;
+}
+
+.blue {
+  background: #eaf2f4;
+}
+
+.orange {
+  background: #fff2e9;
+}
+
+.red {
+  background: #fceeee;
+}
+
+.card-arrow {
+  color: #9da8a1;
+  font-size: 19px;
+}
+
+.overview-card h3 {
+  color: #164e50;
+  font-size: 29px;
+  margin: 20px 0 5px;
+}
+
+.overview-card > p {
+  font-size: 13px;
+  font-weight: 600;
+  color: #555e59;
+  margin: 0;
+}
+
+.card-note {
+  display: block;
+  font-size: 11px;
+  color: #a0a6a1;
+  margin-top: 13px;
+}
+
+
+/* Quick Access */
+
+.quick-section {
+  margin-bottom: 35px;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.quick-card {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background: white;
+  border: 1px solid #e8ede5;
+  padding: 20px;
+  border-radius: 12px;
+  text-decoration: none;
+  color: inherit;
+  transition: 0.25s;
+}
+
+.quick-card:hover {
+  border-color: #6baba0;
+  background: #f7faf6;
+  transform: translateY(-3px);
+}
+
+.quick-icon {
+  width: 45px;
+  height: 45px;
+  min-width: 45px;
+  background: #eff5ef;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+}
+
+.quick-info {
+  flex: 1;
+}
+
+.quick-info h3 {
+  font-size: 14px;
+  color: #164e50;
+  margin: 0 0 6px;
+}
+
+.quick-info p {
+  font-size: 11px;
+  color: #858b87;
+  margin: 0;
+}
+
+.quick-arrow {
+  color: #6baba0;
+  font-size: 20px;
+}
+
+
+/* Bottom Cards */
+
+.bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.bottom-card {
+  display: flex;
+  gap: 18px;
+  background: #eff5ef;
+  border-radius: 13px;
+  padding: 25px;
+}
+
+.bottom-icon {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  background: white;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+}
+
+.bottom-card h3 {
+  color: #164e50;
+  font-size: 15px;
+  margin: 0 0 8px;
+}
+
+.bottom-card p {
+  color: #777d7a;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 0 0 12px;
+}
+
+.bottom-card a {
+  color: #164e50;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.bottom-card a:hover {
+  text-decoration: underline;
+}
+
+
+/* Footer */
+
+.dashboard-footer {
+  border-top: 1px solid #e8ede5;
+  margin-top: 35px;
+  padding: 20px 0 5px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.dashboard-footer span {
+  color: #164e50;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.dashboard-footer p {
+  color: #999;
+  font-size: 11px;
+  margin: 0;
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 1100px) {
+
+  .overview-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .quick-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+@media (max-width: 700px) {
+
+  .dashboard-page {
+    padding: 18px;
+  }
+
+  .welcome-section {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .welcome-date {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .hero-content {
+    padding: 30px;
+  }
+
+  .hero-content h2 {
+    font-size: 27px;
+  }
+
+  .overview-grid,
+  .quick-grid,
+  .bottom-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-footer {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+}

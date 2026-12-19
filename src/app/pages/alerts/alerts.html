@@ -1,0 +1,108 @@
+<div class="page-container">
+
+  <header class="page-header">
+    <div>
+      <span class="eyebrow">SYSTEM MONITORING</span>
+      <h1>Alerts & Notifications</h1>
+      <p>Stay informed about important logistics activities.</p>
+    </div>
+    <button class="primary-btn">⚙ Alert Settings</button>
+  </header>
+
+  <section class="stats-grid">
+    <div class="stat-card">
+      <div class="icon orange">🔔</div>
+      <span>Total Alerts</span>
+      <h2>--</h2>
+      <small>All notifications</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="icon red">!</div>
+      <span>Critical</span>
+      <h2>--</h2>
+      <small>Require immediate attention</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="icon yellow">⚠</div>
+      <span>Warnings</span>
+      <h2>--</h2>
+      <small>Require review</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="icon green">✓</div>
+      <span>Resolved</span>
+      <h2>--</h2>
+      <small>Successfully resolved</small>
+    </div>
+  </section>
+
+  <section class="alert-section">
+    <div class="section-title">
+      <h2>Alert Overview</h2>
+      <p>Understand the severity of system notifications.</p>
+    </div>
+
+    <div class="severity-grid">
+      <div class="severity-card critical">
+        <span class="severity-symbol">!</span>
+        <div>
+          <h3>Critical Alerts</h3>
+          <p>Issues requiring immediate attention.</p>
+        </div>
+      </div>
+
+      <div class="severity-card warning">
+        <span class="severity-symbol">⚠</span>
+        <div>
+          <h3>Warnings</h3>
+          <p>Events that may need investigation.</p>
+        </div>
+      </div>
+
+      <div class="severity-card information">
+        <span class="severity-symbol">i</span>
+        <div>
+          <h3>Information</h3>
+          <p>General system notifications.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <h2>Notification Centre</h2>
+      <p>Review and manage system alerts.</p>
+    </div>
+
+    <div class="toolbar">
+      <input placeholder="Search notifications...">
+
+      <select>
+        <option>All Severity Levels</option>
+        <option>Critical</option>
+        <option>Warning</option>
+        <option>Information</option>
+      </select>
+
+      <select>
+        <option>All Statuses</option>
+        <option>Open</option>
+        <option>Resolved</option>
+      </select>
+    </div>
+
+    <div class="notification-panel">
+      <div class="empty-state">
+        <div class="empty-icon">🔔</div>
+        <h3>You're all caught up!</h3>
+        <p>There are no notifications to display. New alerts will appear here when system data is connected.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>LogiTrack · Alert Centre</footer>
+</div>

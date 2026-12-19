@@ -1,0 +1,136 @@
+
+<div class="page-container">
+
+  <header class="page-header">
+    <div>
+      <span class="eyebrow">CUSTOMER RELATIONSHIP MANAGEMENT</span>
+      <h1>Customers</h1>
+      <p>Manage customer profiles and business relationships.</p>
+    </div>
+    <button class="primary-btn" (click)="openAddForm()">＋ Add Customer</button>
+  </header>
+
+  <section class="stats-grid">
+    <div class="stat-card">
+      <div class="icon green">👥</div>
+      <span>Total Customers</span>
+      <h2>{{ customers.length }}</h2>
+      <small>Registered customers</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="icon blue">👤</div>
+      <span>Individual</span>
+      <h2>{{ countByType('INDIVIDUAL') }}</h2>
+      <small>Individual customer accounts</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="icon orange">🏢</div>
+      <span>Business</span>
+      <h2>{{ countByType('BUSINESS') }}</h2>
+      <small>Business customer accounts</small>
+    </div>
+
+    <div class="stat-card">
+      <div class="icon purple">📦</div>
+      <span>Customer Accounts</span>
+      <h2>{{ customers.length }}</h2>
+      <small>Registered accounts</small>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title">
+      <h2>Customer Directory</h2>
+      <p>Search and manage registered customers.</p>
+    </div>
+
+    <div class="toolbar">
+      <input
+        placeholder="Search customer name, email or ID..."
+        [(ngModel)]="searchText">
+
+      <select [(ngModel)]="selectedType">
+        <option value="">All Customer Types</option>
+        <option value="INDIVIDUAL">Individual</option>
+        <option value="BUSINESS">Business</option>
+      </select>
+    </div>
+
+    <p *ngIf="errorMessage" class="error-message">{{ errorMessage }}</p>
+
+    <div class="table-card">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>CUSTOMER ID</th>
+              <th>CODE</th>
+              <th>NAME</th>
+              <th>EMAIL</th>
+              <th>PHONE</th>
+              <th>CUSTOMER TYPE</th>
+              <th>ACTIONS</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr *ngFor="let customer of filteredCustomers">
+              <td>{{ customer.customerId }}</td>
+              <td>{{ customer.customerCode }}</td>
+              <td>{{ customer.name }}</td>
+              <td>{{ customer.email }}</td>
+              <td>{{ customer.phone }}</td>
+              <td>{{ customer.customerType }}</td>
+              <td>
+                <button class="filter-btn" (click)="openEditForm(customer)">Edit</button>
+                <button class="filter-btn" (click)="deleteCustomer(customer.customerId)">Delete</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="empty-state" *ngIf="filteredCustomers.length === 0">
+        <div class="empty-icon">🏢</div>
+        <h3>No customer records available</h3>
+        <p>Add a customer to see their details here.</p>
+        <button class="secondary-btn" (click)="openAddForm()">＋ Add Customer</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="panel add-session-panel" *ngIf="showForm">
+    <h2>{{ editingCustomerId ? 'Edit Customer' : 'Add Customer' }}</h2>
+
+    <form (ngSubmit)="saveCustomer()">
+
+      <label>Customer Code</label>
+      <input name="customerCode" [(ngModel)]="customerForm.customerCode" required>
+
+      <label>Full Name</label>
+      <input name="name" [(ngModel)]="customerForm.name" required>
+
+      <label>Phone</label>
+      <input name="phone" [(ngModel)]="customerForm.phone" required>
+
+      <label>Email</label>
+      <input name="email" type="email" [(ngModel)]="customerForm.email" required>
+
+      <label>Customer Type</label>
+      <select name="customerType" [(ngModel)]="customerForm.customerType" required>
+        <option value="INDIVIDUAL">Individual</option>
+        <option value="BUSINESS">Business</option>
+      </select>
+
+      <div class="form-actions">
+        <button type="submit" class="primary-btn">Save Customer</button>
+        <button type="button" class="filter-btn" (click)="closeForm()">Cancel</button>
+      </div>
+
+    </form>
+  </div>
+
+  <footer>LogiTrack · Customer Management</footer>
+</div>

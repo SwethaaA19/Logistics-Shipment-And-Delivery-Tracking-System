@@ -1,0 +1,95 @@
+<div class="page-container">
+
+  <header class="page-header">
+    <div>
+      <span class="eyebrow">HELP & ASSISTANCE</span>
+      <h1>Support Centre</h1>
+      <p>Everything you need to use LogiTrack efficiently.</p>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="support-hero">
+    <div class="hero-content">
+      <span>LOGITRACK SUPPORT</span>
+      <h2>How can we help you today?</h2>
+      <p>
+        Find guidance, explore platform features and get assistance
+        with your logistics management workflow.
+      </p>
+    </div>
+
+    <div class="hero-image">🎧</div>
+  </section>
+
+  <!-- Support topics -->
+  <section class="topics-section">
+    <div class="section-title">
+      <h2>Explore Help Topics</h2>
+      <p>Choose a category to find relevant information.</p>
+    </div>
+
+    <div class="topics-grid">
+      <div class="topic-card" *ngFor="let topic of supportTopics">
+
+        <div class="topic-icon">{{ topic.icon }}</div>
+
+        <h3>{{ topic.title }}</h3>
+
+        <p>{{ topic.description }}</p>
+
+        <span>Learn more →</span>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact-section">
+
+    <div class="contact-content">
+      <span class="eyebrow">NEED MORE HELP?</span>
+      <h2>We're here to assist you.</h2>
+      <p>
+        For technical problems, access issues or application-related
+        questions, contact your project administrator.
+      </p>
+
+      <button class="contact-btn">Contact Administrator →</button>
+    </div>
+
+    <div class="contact-illustration">💬</div>
+
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="section-title">
+      <h2>Frequently Asked Questions</h2>
+      <p>Some useful information about the platform.</p>
+    </div>
+
+    <div class="faq-card">
+      <h3>What is LogiTrack?</h3>
+      <p>LogiTrack is a logistics management platform designed to organise shipments, drivers, customers, hubs and tracking information.</p>
+    </div>
+
+    <div class="faq-card">
+      <h3>Can I monitor shipment progress?</h3>
+      <p>The Tracking Events section is designed to display shipment movements and delivery updates.</p>
+    </div>
+
+    <div class="faq-card">
+      <h3>Where can I view operational reports?</h3>
+      <p>The Analytics section provides a dedicated space for logistics performance reports and visualisations.</p>
+    </div>
+
+    <div class="faq-card">
+      <h3>Who should I contact for technical assistance?</h3>
+      <p>Contact your project administrator for assistance with access and technical issues.</p>
+    </div>
+  </section>
+
+  <footer>LogiTrack · Support Centre</footer>
+
+</div>
